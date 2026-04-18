@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { useAppTheme } from '@/composables/useAppTheme'
 
 const route = useRoute()
 const mobileOpen = ref(false)
+const { isDark, toggleDark } = useAppTheme()
 
 const links = [
   { to: '/', label: 'Home' },
@@ -57,6 +59,19 @@ const links = [
         >
           <span class="i-mdi-github text-xl"></span>
         </a>
+
+        <button
+          type="button"
+          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+          :aria-pressed="isDark"
+          class="w-9 h-9 flex items-center justify-center rounded-md text-body-mute hover:(text-heading bg-bg-mute) transition"
+          @click="toggleDark()"
+        >
+          <span
+            :class="isDark ? 'i-mdi-weather-sunny' : 'i-mdi-weather-night'"
+            class="text-xl"
+          ></span>
+        </button>
 
         <button
           class="md:hidden w-9 h-9 flex items-center justify-center rounded-md text-body-mute hover:(text-heading bg-bg-mute) transition"

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, useTemplateRef } from 'vue'
-import { usePreferredDark } from '@vueuse/core'
+import { useAppTheme } from '@/composables/useAppTheme'
 
 const canvasRef = useTemplateRef<HTMLCanvasElement>('canvas')
-const isDark = usePreferredDark()
+const { isDark } = useAppTheme()
 let rafId = 0
 
 const LAYER_COUNT = 5

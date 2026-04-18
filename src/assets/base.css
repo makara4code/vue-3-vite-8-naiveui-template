@@ -6,16 +6,17 @@
  * Expressed in oklch for smoother gradients and cleaner dark-mode shifts.
  */
 :root {
-  --color-bg: oklch(1 0 0);
-  --color-bg-soft: oklch(0.98 0 0);
-  --color-bg-mute: oklch(0.95 0 0);
+  /* Aligned with Tailwind zinc palette (what tailwindcss.com uses). */
+  --color-bg: oklch(1 0 0); /* white */
+  --color-bg-soft: oklch(0.985 0 0); /* zinc-50  #fafafa */
+  --color-bg-mute: oklch(0.967 0.001 286); /* zinc-100 #f4f4f5 */
 
-  --color-heading: oklch(0.18 0.02 250);
-  --color-text: oklch(0.30 0.02 250);
-  --color-text-mute: oklch(0.50 0.02 250);
+  --color-heading: oklch(0.21 0.006 286); /* zinc-900 #18181b */
+  --color-text: oklch(0.37 0.013 286); /* zinc-700 #3f3f46 */
+  --color-text-mute: oklch(0.55 0.013 286); /* zinc-500 #71717a */
 
-  --color-border: oklch(0.87 0.01 250 / 0.7);
-  --color-border-hover: oklch(0.75 0.01 250 / 0.9);
+  --color-border: oklch(0.92 0.004 286); /* zinc-200 #e4e4e7 */
+  --color-border-hover: oklch(0.87 0.006 286); /* zinc-300 #d4d4d8 */
 
   /* Naive primary (green #18a058) and info (blue #2080f0) */
   --color-brand: oklch(0.60 0.16 158);
@@ -23,24 +24,23 @@
   --color-accent: oklch(0.62 0.20 252);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: oklch(0.16 0.01 250);
-    --color-bg-soft: oklch(0.21 0.01 250);
-    --color-bg-mute: oklch(0.26 0.01 250);
+/* Manual toggle via .dark class on <html> (managed by useDark from VueUse). */
+html.dark {
+  --color-bg: oklch(0.16 0.01 250);
+  --color-bg-soft: oklch(0.21 0.01 250);
+  --color-bg-mute: oklch(0.26 0.01 250);
 
-    --color-heading: oklch(0.98 0 0);
-    --color-text: oklch(0.85 0.01 250);
-    --color-text-mute: oklch(0.62 0.02 250);
+  --color-heading: oklch(0.98 0 0);
+  --color-text: oklch(0.85 0.01 250);
+  --color-text-mute: oklch(0.62 0.02 250);
 
-    --color-border: oklch(0.35 0.01 250 / 0.6);
-    --color-border-hover: oklch(0.50 0.01 250 / 0.8);
+  --color-border: oklch(0.35 0.01 250 / 0.6);
+  --color-border-hover: oklch(0.50 0.01 250 / 0.8);
 
-    /* Naive dark primary (#63e2b7) and info (#70c0e8) */
-    --color-brand: oklch(0.83 0.14 168);
-    --color-brand-hover: oklch(0.88 0.12 168);
-    --color-accent: oklch(0.78 0.10 230);
-  }
+  /* Naive dark primary (#63e2b7) and info (#70c0e8) */
+  --color-brand: oklch(0.83 0.14 168);
+  --color-brand-hover: oklch(0.88 0.12 168);
+  --color-accent: oklch(0.78 0.10 230);
 }
 
 html,
